@@ -1,4 +1,9 @@
-# Module 2: Database Design and Normalisation
+# Module 2: Database Design and Normalization
+
+![Module](https://img.shields.io/badge/Module_2-Database_Design_%26_Normalization-58A6FF?style=for-the-badge)
+![Duration](https://img.shields.io/badge/Duration-120_min-3FB950?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-PostgreSQL-F78166?style=for-the-badge&logo=postgresql&logoColor=white)
+![Level](https://img.shields.io/badge/Level-Beginner-BC8CFF?style=for-the-badge)
 
 **Session Time:** 120 minutes
 
@@ -16,8 +21,8 @@
 
 1. [Learning Objectives](#learning-objectives)
 2. [What You Will Learn](#what-you-will-learn)
-3. [Normalisation: Designing Databases to Reduce Redundancy](#normalisation-designing-databases-to-reduce-redundancy)
-4. [Entity-Relationship Diagrams: Modelling Data Relationships](#entity-relationship-diagrams-modelling-data-relationships)
+3. [Normalization: Designing Databases to Reduce Redundancy](#normalization-designing-databases-to-reduce-redundancy)
+4. [Entity-Relationship Diagrams: Modeling Data Relationships](#entity-relationship-diagrams-modeling-data-relationships)
 5. [Integrity Constraints: Enforcing Accurate and Consistent Data](#integrity-constraints-enforcing-accurate-and-consistent-data)
 6. [Wrap-Up Reflection](#wrap-up-reflection)
 7. [Resources](#resources)
@@ -28,7 +33,7 @@
 
 By the end of this module, you'll be able to:
 
-- Design relational databases using normalisation principles to reduce redundancy.
+- Design relational databases using normalization principles to reduce redundancy.
 - Create entity-relationship diagrams to model data relationships.
 - Implement integrity constraints to maintain accurate and consistent data.
 
@@ -38,19 +43,19 @@ By the end of this module, you'll be able to:
 
 Every data professional eventually inherits a database that causes problems: duplicate records, inconsistent values, updates that break other data. These problems almost always trace back to poor schema design. In this module, you will learn how to think rigorously about structure before writing a single row of data.
 
-You will work through normalisation — the process of organising tables so that each piece of information is stored exactly once and in the right place. You will learn to draw entity-relationship (ER) diagrams to communicate your designs clearly to teammates and stakeholders. Finally, you will implement database constraints that make PostgreSQL enforce the rules your business depends on, automatically.
+You will work through normalization — the process of organizing tables so that each piece of information is stored exactly once and in the right place. You will learn to draw entity-relationship (ER) diagrams to communicate your designs clearly to teammates and stakeholders. Finally, you will implement database constraints that make PostgreSQL enforce the rules your business depends on, automatically.
 
 The skills in this module underpin everything else in the course: pipelines, warehouses, and analytics all break down when the source schema is poorly designed. Getting this right at the start saves enormous effort later.
 
-> 💡 **Big idea:** A well-designed schema is not just a technical artefact — it is a precise, enforceable model of how your business actually works.
+> 💡 **Big idea:** A well-designed schema is not just a technical artifact — it is a precise, enforceable model of how your business actually works.
 
 ---
 
-## Normalisation: Designing Databases to Reduce Redundancy
+## Normalization: Designing Databases to Reduce Redundancy
 
-### What Is Normalisation?
+### What Is Normalization?
 
-Normalisation is a systematic process of structuring a relational database to:
+Normalization is a systematic process of structuring a relational database to:
 
 - Eliminate data redundancy (storing the same fact multiple times)
 - Prevent update anomalies (changing one row breaks another)
@@ -58,7 +63,7 @@ Normalisation is a systematic process of structuring a relational database to:
 
 The process is defined through a series of **normal forms** — each one building on the last. In practice, most production databases target **Third Normal Form (3NF)**, which eliminates the most common classes of redundancy.
 
-### The Problem: An Unnormalised Table
+### The Problem: An Unnormalized Table
 
 Imagine an e-commerce company stores all order information in a single flat table:
 
@@ -82,7 +87,7 @@ This table has serious problems:
 
 A table violates 1NF if any cell holds a list or composite value, such as `"Electronics, Computers"` in a single category field.
 
-The unnormalised table above technically satisfies 1NF because each cell holds a single value. However, the repeated rows still cause the anomalies described above — which is why we need the higher normal forms.
+The unnormalized table above technically satisfies 1NF because each cell holds a single value. However, the repeated rows still cause the anomalies described above — which is why we need the higher normal forms.
 
 > 🧠 **Key concept:** 1NF is the baseline. Real-world design problems are usually caused by 2NF and 3NF violations, not 1NF.
 
@@ -153,20 +158,27 @@ CREATE TABLE products (
 );
 ```
 
-> ⚠️ **Warning:** Over-normalisation is a real risk. Splitting tables beyond 3NF (into BCNF or 4NF) can produce schemas that are theoretically pure but operationally awkward — requiring many joins for simple queries. Target 3NF as your default; go further only when there is a clear, specific reason.
+> ⚠️ **Warning:** Over-normalization is a real risk. Splitting tables beyond 3NF (into BCNF or 4NF) can produce schemas that are theoretically pure but operationally awkward — requiring many joins for simple queries. Target 3NF as your default; go further only when there is a clear, specific reason.
 
-### The Normalisation Journey at a Glance
+### The Normalization Journey at a Glance
+
+![Normalization Journey](assets/normalization_journey.png)
 
 ```mermaid
 flowchart TD
-    UNF["Unnormalised\n(flat table with repeating groups)"]
-    NF1["1NF\nAtomic values, unique rows"]
-    NF2["2NF\nNo partial dependencies\non composite key"]
-    NF3["3NF\nNo transitive dependencies\nbetween non-key columns"]
+    UNF["🗂️ Unnormalized\nFlat table with repeating groups"]
+    NF1["1️⃣ 1NF\nAtomic values, unique rows"]
+    NF2["2️⃣ 2NF\nNo partial dependencies\non composite key"]
+    NF3["3️⃣ 3NF\nNo transitive dependencies\nbetween non-key columns"]
 
     UNF -->|"Eliminate repeating\ngroups and lists"| NF1
     NF1 -->|"Decompose partial\ndependencies"| NF2
     NF2 -->|"Decompose transitive\ndependencies"| NF3
+
+    style UNF fill:#2A1A1A,color:#F85149,stroke:#F85149
+    style NF1 fill:#2A2A1A,color:#E3B341,stroke:#E3B341
+    style NF2 fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+    style NF3 fill:#1A2A1A,color:#3FB950,stroke:#3FB950
 ```
 
 ### Comparison: Normal Forms Side by Side
@@ -177,35 +189,35 @@ flowchart TD
 | 2NF | Partial dependencies | Does every column depend on the **whole** key? |
 | 3NF | Transitive dependencies | Does every column depend **directly** on the key? |
 
-### Follow-Along: Normalise a Raw Dataset
+### Follow-Along: Normalize a Raw Dataset
 
-Consider a healthcare clinic's unnormalised appointment log:
+Consider a healthcare clinic's unnormalized appointment log:
 
 ```sql
--- Create the raw, unnormalised table
+-- Create the raw, unnormalized table
 CREATE TABLE appointments_raw (
-    appt_id         SERIAL,
-    patient_name    VARCHAR(100),
-    patient_phone   VARCHAR(20),
-    doctor_name     VARCHAR(100),
+    appt_id          SERIAL,
+    patient_name     VARCHAR(100),
+    patient_phone    VARCHAR(20),
+    doctor_name      VARCHAR(100),
     doctor_specialty VARCHAR(50),
-    appt_date       DATE,
-    room_number     INTEGER
+    appt_date        DATE,
+    room_number      INTEGER
 );
 
 -- Insert sample data
 INSERT INTO appointments_raw VALUES
-(1, 'Clara Mensah',  '07700 900123', 'Dr. Santos', 'Cardiology', '2025-06-10', 12),
-(2, 'Tom Hargreaves','07700 900456', 'Dr. Aoki',   'Neurology',  '2025-06-10', 8),
-(3, 'Clara Mensah',  '07700 900123', 'Dr. Aoki',   'Neurology',  '2025-06-12', 8),
-(4, 'Priya Nair',    '07700 900789', 'Dr. Santos', 'Cardiology', '2025-06-13', 12);
+(1, 'Clara Mensah',   '07700 900123', 'Dr. Santos', 'Cardiology', '2025-06-10', 12),
+(2, 'Tom Hargreaves', '07700 900456', 'Dr. Aoki',   'Neurology',  '2025-06-10', 8),
+(3, 'Clara Mensah',   '07700 900123', 'Dr. Aoki',   'Neurology',  '2025-06-12', 8),
+(4, 'Priya Nair',     '07700 900789', 'Dr. Santos', 'Cardiology', '2025-06-13', 12);
 ```
 
-Identify the dependencies and decompose this into 3NF. Your normalised schema should include `patients`, `doctors`, and `appointments` tables.
+Identify the dependencies and decompose this into 3NF. Your normalized schema should include `patients`, `doctors`, and `appointments` tables.
 
 ---
 
-## Entity-Relationship Diagrams: Modelling Data Relationships
+## Entity-Relationship Diagrams: Modeling Data Relationships
 
 ### What Is an ER Diagram?
 
@@ -224,7 +236,7 @@ ER diagrams are drawn before writing any SQL. They allow you to catch design mis
 |--------------|---------|---------|
 | One-to-One (1:1) | Each row in A relates to exactly one row in B | A user has one profile |
 | One-to-Many (1:N) | One row in A relates to many rows in B | One customer places many orders |
-| Many-to-Many (M:N) | Many rows in A relate to many rows in B | Students enrol in many courses; courses have many students |
+| Many-to-Many (M:N) | Many rows in A relate to many rows in B | Students enroll in many courses; courses have many students |
 
 > 🧠 **Key concept:** Many-to-many relationships cannot be implemented directly in a relational database. They require a **junction table** (also called a bridge or associative table) that holds foreign keys from both sides of the relationship.
 
@@ -238,37 +250,33 @@ erDiagram
         varchar email
         varchar phone
     }
-
     ORDERS {
-        int  order_id    PK
-        int  customer_id FK
-        date order_date
+        int     order_id    PK
+        int     customer_id FK
+        date    order_date
         varchar status
     }
-
     ORDER_ITEMS {
         int     order_id    FK
         varchar product_id  FK
         int     quantity
         numeric unit_price
     }
-
     PRODUCTS {
-        varchar product_id  PK
+        varchar product_id   PK
         varchar product_name
-        int     category_id FK
+        int     category_id  FK
         numeric unit_price
     }
-
     CATEGORIES {
         int     category_id   PK
         varchar category_name
     }
 
-    CUSTOMERS  ||--o{ ORDERS       : "places"
-    ORDERS     ||--o{ ORDER_ITEMS  : "contains"
-    PRODUCTS   ||--o{ ORDER_ITEMS  : "included in"
-    CATEGORIES ||--o{ PRODUCTS     : "classifies"
+    CUSTOMERS  ||--o{ ORDERS      : "places"
+    ORDERS     ||--o{ ORDER_ITEMS : "contains"
+    PRODUCTS   ||--o{ ORDER_ITEMS : "included in"
+    CATEGORIES ||--o{ PRODUCTS    : "classifies"
 ```
 
 This diagram makes the schema's structure immediately legible: one customer places many orders; each order contains many items; each item references a product; each product belongs to a category.
@@ -294,11 +302,6 @@ A logistics company tracks **shipments**. Each shipment:
 - Contains one or more **packages**
 - Each package has a weight, dimensions, and a destination **address**
 
-Model this as a Mermaid `erDiagram`. Consider:
-1. Which entities do you need?
-2. What are the cardinalities between them?
-3. Is there a many-to-many relationship that requires a junction table?
-
 ```mermaid
 erDiagram
     CUSTOMERS {
@@ -306,32 +309,29 @@ erDiagram
         varchar name
         varchar email
     }
-
     CARRIERS {
-        int     carrier_id  PK
+        int     carrier_id    PK
         varchar carrier_name
         varchar contact_email
     }
-
     SHIPMENTS {
-        int  shipment_id  PK
-        int  customer_id  FK
-        int  carrier_id   FK
-        date shipped_date
+        int     shipment_id      PK
+        int     customer_id      FK
+        int     carrier_id       FK
+        date    shipped_date
         varchar tracking_number
     }
-
     PACKAGES {
-        int     package_id   PK
-        int     shipment_id  FK
+        int     package_id           PK
+        int     shipment_id          FK
         numeric weight_kg
         varchar dimensions
         varchar destination_address
     }
 
-    CUSTOMERS  ||--o{ SHIPMENTS : "sends"
-    CARRIERS   ||--o{ SHIPMENTS : "handles"
-    SHIPMENTS  ||--o{ PACKAGES  : "contains"
+    CUSTOMERS ||--o{ SHIPMENTS : "sends"
+    CARRIERS  ||--o{ SHIPMENTS : "handles"
+    SHIPMENTS ||--o{ PACKAGES  : "contains"
 ```
 
 ---
@@ -340,7 +340,17 @@ erDiagram
 
 ### Why Constraints Matter
 
-A database without constraints relies entirely on application code to enforce data quality. This is fragile: bugs in one service, a direct database query from a script, or a data migration can all bypass application-level checks. Constraints embed the rules inside the database itself — the last line of defence.
+A database without constraints relies entirely on application code to enforce data quality. This is fragile: bugs in one service, a direct database query from a script, or a data migration can all bypass application-level checks. Constraints embed the rules inside the database itself — the last line of defense.
+
+```mermaid
+flowchart LR
+    APP[Application Code] -->|"Can be bypassed\nby scripts or bugs"| DB[(Database)]
+    CONSTRAINTS[DB Constraints] -->|"Always enforced\nno matter the source"| DB
+
+    style APP fill:#2A1A1A,color:#F85149,stroke:#F85149
+    style CONSTRAINTS fill:#1A2A1A,color:#3FB950,stroke:#3FB950
+    style DB fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+```
 
 PostgreSQL supports five primary constraint types:
 
@@ -400,7 +410,7 @@ CREATE TABLE order_items (
 
 When a parent row is deleted, PostgreSQL can handle the orphaned child rows in several ways. This is controlled by the `ON DELETE` clause on a foreign key:
 
-| Action | Behaviour | When to Use |
+| Action | Behavior | When to Use |
 |--------|-----------|-------------|
 | `RESTRICT` (default) | Blocks deletion if child rows exist | Most cases — prevents accidental data loss |
 | `CASCADE` | Deletes child rows automatically | When children have no meaning without the parent (e.g., order items without an order) |
@@ -418,7 +428,7 @@ ALTER TABLE order_items
          ON DELETE CASCADE;
 ```
 
-> ⚠️ **Warning:** `ON DELETE CASCADE` is powerful but dangerous. If you accidentally delete a parent row, all its children disappear silently. Use it only when the child rows are truly meaningless without the parent, and always test the behaviour in a staging environment first.
+> ⚠️ **Warning:** `ON DELETE CASCADE` is powerful but dangerous. If you accidentally delete a parent row, all its children disappear silently. Use it only when the child rows are truly meaningless without the parent, and always test the behavior in a staging environment first.
 
 ### Testing Your Constraints
 
@@ -445,7 +455,7 @@ INSERT INTO products VALUES ('P99', 'Broken Item', 1, -5.00);
 
 ### Follow-Along: Add Constraints to the Clinic Schema
 
-Return to the clinic schema you created during the normalisation section. Add appropriate constraints:
+Return to the clinic schema you created during the normalization section. Add appropriate constraints:
 
 ```sql
 -- Patients: phone is optional; email must be unique if provided
@@ -482,9 +492,9 @@ After creating the tables, verify the constraints by attempting invalid inserts 
 
 1. **New scenario:** A streaming platform tracks users, playlists, and songs. A user can have many playlists; a playlist can contain many songs; a song can appear in many playlists. How would you model the relationship between playlists and songs? What table(s) would you create, and what constraints would you apply?
 
-2. **Explain to a colleague:** A teammate suggests keeping all order and customer data in one table because it "makes queries simpler." How would you explain the risks of this approach and the benefits of normalisation to someone unfamiliar with database design?
+2. **Explain to a colleague:** A teammate suggests keeping all order and customer data in one table because it "makes queries simpler." How would you explain the risks of this approach and the benefits of normalization to someone unfamiliar with database design?
 
-3. **Looking ahead:** In Module 3, you will write advanced SQL queries — joins, subqueries, and views — against a normalised schema. Based on what you built today, what do you anticipate will be different (or easier) about querying a well-structured schema compared to a flat table?
+3. **Looking ahead:** In Module 3, you will write advanced SQL queries — joins, subqueries, and views — against a normalized schema. Based on what you built today, what do you anticipate will be different (or easier) about querying a well-structured schema compared to a flat table?
 
 ---
 
@@ -493,7 +503,7 @@ After creating the tables, verify the constraints by attempting invalid inserts 
 **Core Reading**
 - [PostgreSQL: Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) — Official documentation for all constraint types
 - [PostgreSQL: Data Definition](https://www.postgresql.org/docs/current/ddl.html) — Complete reference for CREATE TABLE and schema design
-- [Database Normalisation — IBM](https://www.ibm.com/topics/database-normalization) — Clear, practitioner-focused explanation of normal forms
+- [Database Normalization — IBM](https://www.ibm.com/topics/database-normalization) — Clear, practitioner-focused explanation of normal forms
 
 **Deep Dives**
 - [Codd's 12 Rules](https://en.wikipedia.org/wiki/Codd%27s_12_rules) — The theoretical foundation behind relational database design
