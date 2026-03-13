@@ -1,0 +1,129 @@
+[
+  {
+    "_id": "sale_001",
+    "sale_date": "2025-01-15",
+    "customer": {
+      "name": "Clara Mensah",
+      "email": "clara.mensah@email.com",
+      "city": "London"
+    },
+    "book": {
+      "isbn": "978-0-09-958201-1",
+      "title": "Sapiens",
+      "authors": ["Yuval Noah Harari"],
+      "author_nationality": "Israeli",
+      "genre": "Non-Fiction",
+      "unit_price": 12.99
+    },
+    "quantity": 2,
+    "line_total": 25.98,
+    "staff": {
+      "name": "James Webb",
+      "role": "Sales Assistant"
+    }
+  },
+  {
+    "_id": "sale_002",
+    "sale_date": "2025-01-15",
+    "customer": {
+      "name": "Tom Hargreaves",
+      "email": "tom.h@email.com",
+      "city": "Manchester"
+    },
+    "book": {
+      "isbn": "978-0-14-028329-7",
+      "title": "Thinking, Fast and Slow",
+      "authors": ["Daniel Kahneman"],
+      "author_nationality": "American-Israeli",
+      "genre": "Non-Fiction",
+      "unit_price": 10.99
+    },
+    "quantity": 1,
+    "line_total": 10.99,
+    "staff": {
+      "name": "James Webb",
+      "role": "Sales Assistant"
+    }
+  },
+  {
+    "_id": "sale_008",
+    "sale_date": "2025-01-19",
+    "customer": {
+      "name": "Fatima Al-Hassan",
+      "email": "fatima.ah@email.com",
+      "city": "Birmingham"
+    },
+    "book": {
+      "isbn": "978-1-52-900853-4",
+      "title": "Becoming",
+      "authors": ["Michelle Obama"],
+      "author_nationality": "American",
+      "genre": "Memoir",
+      "unit_price": 16.99
+    },
+    "quantity": 1,
+    "line_total": 16.99,
+    "staff": {
+      "name": "Hannah Schmidt",
+      "role": "Store Manager"
+    }
+  },
+  {
+    "_id": "sale_009",
+    "sale_date": "2025-01-20",
+    "customer": {
+      "name": "Liam Murphy",
+      "email": "liam.murphy@email.com",
+      "city": "Dublin"
+    },
+    "book": {
+      "isbn": "978-0-55-217566-4",
+      "title": "Good Omens",
+      "authors": ["Terry Pratchett", "Neil Gaiman"],
+      "genre": "Fiction",
+      "unit_price": 11.99,
+      "tags": ["fantasy", "comedy", "collaboration"]
+    },
+    "quantity": 1,
+    "line_total": 11.99,
+    "staff": {
+      "name": "James Webb",
+      "role": "Sales Assistant"
+    }
+  },
+  {
+    "_id": "sale_010",
+    "sale_date": "2025-01-20",
+    "customer": {
+      "name": "Zara Kowalski",
+      "email": "zara.k@email.com",
+      "city": "Glasgow",
+      "loyalty_tier": "Gold",
+      "account_created": "2023-03-15",
+      "preferences": {
+        "preferred_genres": ["Technology", "Non-Fiction"],
+        "newsletter_subscribed": true
+      }
+    },
+    "book": {
+      "isbn": "978-0-13-595705-9",
+      "title": "The Pragmatic Programmer",
+      "authors": ["David Thomas", "Andrew Hunt"],
+      "author_nationalities": ["British", "American"],
+      "genre": "Technology",
+      "edition": "20th Anniversary Edition",
+      "unit_price": 39.99,
+      "publisher": "Addison-Wesley",
+      "tags": ["software-engineering", "best-practices", "career"]
+    },
+    "quantity": 1,
+    "line_total": 39.99,
+    "discount_applied": null,
+    "gift_wrap": false,
+    "staff": {
+      "name": "Carlos Rivera",
+      "role": "Senior Associate"
+    },
+    "notes": "Customer asked about a student discount — none applied as loyalty discount was not yet active for this title."
+  }
+]
