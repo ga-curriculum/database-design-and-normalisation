@@ -1,5 +1,10 @@
 # Module 2: Database Design and Normalization
 
+![Module](https://img.shields.io/badge/Module_2-Database_Design_%26_Normalization-58A6FF?style=for-the-badge)
+![Duration](https://img.shields.io/badge/Duration-120_min-3FB950?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-PostgreSQL-F78166?style=for-the-badge&logo=postgresql&logoColor=white)
+![Level](https://img.shields.io/badge/Level-Beginner-BC8CFF?style=for-the-badge)
+
 **Session Time:** 120 minutes
 
 ---
@@ -17,7 +22,7 @@
 1. [Learning Objectives](#learning-objectives)
 2. [What You Will Learn](#what-you-will-learn)
 3. [Normalization: Designing Databases to Reduce Redundancy](#normalization-designing-databases-to-reduce-redundancy)
-4. [Entity-Relationship Diagrams: Modelling Data Relationships](#entity-relationship-diagrams-modelling-data-relationships)
+4. [Entity-Relationship Diagrams: Modeling Data Relationships](#entity-relationship-diagrams-modeling-data-relationships)
 5. [Integrity Constraints: Enforcing Accurate and Consistent Data](#integrity-constraints-enforcing-accurate-and-consistent-data)
 6. [Wrap-Up Reflection](#wrap-up-reflection)
 7. [Resources](#resources)
@@ -157,16 +162,23 @@ CREATE TABLE products (
 
 ### The Normalization Journey at a Glance
 
+![Normalization Journey](assets/normalization_journey.png)
+
 ```mermaid
 flowchart TD
-    UNF["Unnormalized\n(flat table with repeating groups)"]
-    NF1["1NF\nAtomic values, unique rows"]
-    NF2["2NF\nNo partial dependencies\non composite key"]
-    NF3["3NF\nNo transitive dependencies\nbetween non-key columns"]
+    UNF["🗂️ Unnormalized\nFlat table with repeating groups"]
+    NF1["1️⃣ 1NF\nAtomic values, unique rows"]
+    NF2["2️⃣ 2NF\nNo partial dependencies\non composite key"]
+    NF3["3️⃣ 3NF\nNo transitive dependencies\nbetween non-key columns"]
 
     UNF -->|"Eliminate repeating\ngroups and lists"| NF1
     NF1 -->|"Decompose partial\ndependencies"| NF2
     NF2 -->|"Decompose transitive\ndependencies"| NF3
+
+    style UNF fill:#2A1A1A,color:#F85149,stroke:#F85149
+    style NF1 fill:#2A2A1A,color:#E3B341,stroke:#E3B341
+    style NF2 fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+    style NF3 fill:#1A2A1A,color:#3FB950,stroke:#3FB950
 ```
 
 ### Comparison: Normal Forms Side by Side
@@ -177,35 +189,35 @@ flowchart TD
 | 2NF | Partial dependencies | Does every column depend on the **whole** key? |
 | 3NF | Transitive dependencies | Does every column depend **directly** on the key? |
 
-### Follow-Along: Normalise a Raw Dataset
+### Follow-Along: Normalize a Raw Dataset
 
 Consider a healthcare clinic's unnormalized appointment log:
 
 ```sql
 -- Create the raw, unnormalized table
 CREATE TABLE appointments_raw (
-    appt_id         SERIAL,
-    patient_name    VARCHAR(100),
-    patient_phone   VARCHAR(20),
-    doctor_name     VARCHAR(100),
+    appt_id          SERIAL,
+    patient_name     VARCHAR(100),
+    patient_phone    VARCHAR(20),
+    doctor_name      VARCHAR(100),
     doctor_specialty VARCHAR(50),
-    appt_date       DATE,
-    room_number     INTEGER
+    appt_date        DATE,
+    room_number      INTEGER
 );
 
 -- Insert sample data
 INSERT INTO appointments_raw VALUES
-(1, 'Clara Mensah',  '07700 900123', 'Dr. Santos', 'Cardiology', '2025-06-10', 12),
-(2, 'Tom Hargreaves','07700 900456', 'Dr. Aoki',   'Neurology',  '2025-06-10', 8),
-(3, 'Clara Mensah',  '07700 900123', 'Dr. Aoki',   'Neurology',  '2025-06-12', 8),
-(4, 'Priya Nair',    '07700 900789', 'Dr. Santos', 'Cardiology', '2025-06-13', 12);
+(1, 'Clara Mensah',   '07700 900123', 'Dr. Santos', 'Cardiology', '2025-06-10', 12),
+(2, 'Tom Hargreaves', '07700 900456', 'Dr. Aoki',   'Neurology',  '2025-06-10', 8),
+(3, 'Clara Mensah',   '07700 900123', 'Dr. Aoki',   'Neurology',  '2025-06-12', 8),
+(4, 'Priya Nair',     '07700 900789', 'Dr. Santos', 'Cardiology', '2025-06-13', 12);
 ```
 
 Identify the dependencies and decompose this into 3NF. Your normalized schema should include `patients`, `doctors`, and `appointments` tables.
 
 ---
 
-## Entity-Relationship Diagrams: Modelling Data Relationships
+## Entity-Relationship Diagrams: Modeling Data Relationships
 
 ### What Is an ER Diagram?
 
@@ -224,7 +236,7 @@ ER diagrams are drawn before writing any SQL. They allow you to catch design mis
 |--------------|---------|---------|
 | One-to-One (1:1) | Each row in A relates to exactly one row in B | A user has one profile |
 | One-to-Many (1:N) | One row in A relates to many rows in B | One customer places many orders |
-| Many-to-Many (M:N) | Many rows in A relate to many rows in B | Students enrol in many courses; courses have many students |
+| Many-to-Many (M:N) | Many rows in A relate to many rows in B | Students enroll in many courses; courses have many students |
 
 > 🧠 **Key concept:** Many-to-many relationships cannot be implemented directly in a relational database. They require a **junction table** (also called a bridge or associative table) that holds foreign keys from both sides of the relationship.
 
@@ -238,37 +250,33 @@ erDiagram
         varchar email
         varchar phone
     }
-
     ORDERS {
-        int  order_id    PK
-        int  customer_id FK
-        date order_date
+        int     order_id    PK
+        int     customer_id FK
+        date    order_date
         varchar status
     }
-
     ORDER_ITEMS {
         int     order_id    FK
         varchar product_id  FK
         int     quantity
         numeric unit_price
     }
-
     PRODUCTS {
-        varchar product_id  PK
+        varchar product_id   PK
         varchar product_name
-        int     category_id FK
+        int     category_id  FK
         numeric unit_price
     }
-
     CATEGORIES {
         int     category_id   PK
         varchar category_name
     }
 
-    CUSTOMERS  ||--o{ ORDERS       : "places"
-    ORDERS     ||--o{ ORDER_ITEMS  : "contains"
-    PRODUCTS   ||--o{ ORDER_ITEMS  : "included in"
-    CATEGORIES ||--o{ PRODUCTS     : "classifies"
+    CUSTOMERS  ||--o{ ORDERS      : "places"
+    ORDERS     ||--o{ ORDER_ITEMS : "contains"
+    PRODUCTS   ||--o{ ORDER_ITEMS : "included in"
+    CATEGORIES ||--o{ PRODUCTS    : "classifies"
 ```
 
 This diagram makes the schema's structure immediately legible: one customer places many orders; each order contains many items; each item references a product; each product belongs to a category.
@@ -294,11 +302,6 @@ A logistics company tracks **shipments**. Each shipment:
 - Contains one or more **packages**
 - Each package has a weight, dimensions, and a destination **address**
 
-Model this as a Mermaid `erDiagram`. Consider:
-1. Which entities do you need?
-2. What are the cardinalities between them?
-3. Is there a many-to-many relationship that requires a junction table?
-
 ```mermaid
 erDiagram
     CUSTOMERS {
@@ -306,32 +309,29 @@ erDiagram
         varchar name
         varchar email
     }
-
     CARRIERS {
-        int     carrier_id  PK
+        int     carrier_id    PK
         varchar carrier_name
         varchar contact_email
     }
-
     SHIPMENTS {
-        int  shipment_id  PK
-        int  customer_id  FK
-        int  carrier_id   FK
-        date shipped_date
+        int     shipment_id      PK
+        int     customer_id      FK
+        int     carrier_id       FK
+        date    shipped_date
         varchar tracking_number
     }
-
     PACKAGES {
-        int     package_id   PK
-        int     shipment_id  FK
+        int     package_id           PK
+        int     shipment_id          FK
         numeric weight_kg
         varchar dimensions
         varchar destination_address
     }
 
-    CUSTOMERS  ||--o{ SHIPMENTS : "sends"
-    CARRIERS   ||--o{ SHIPMENTS : "handles"
-    SHIPMENTS  ||--o{ PACKAGES  : "contains"
+    CUSTOMERS ||--o{ SHIPMENTS : "sends"
+    CARRIERS  ||--o{ SHIPMENTS : "handles"
+    SHIPMENTS ||--o{ PACKAGES  : "contains"
 ```
 
 ---
@@ -340,7 +340,17 @@ erDiagram
 
 ### Why Constraints Matter
 
-A database without constraints relies entirely on application code to enforce data quality. This is fragile: bugs in one service, a direct database query from a script, or a data migration can all bypass application-level checks. Constraints embed the rules inside the database itself — the last line of defence.
+A database without constraints relies entirely on application code to enforce data quality. This is fragile: bugs in one service, a direct database query from a script, or a data migration can all bypass application-level checks. Constraints embed the rules inside the database itself — the last line of defense.
+
+```mermaid
+flowchart LR
+    APP[Application Code] -->|"Can be bypassed\nby scripts or bugs"| DB[(Database)]
+    CONSTRAINTS[DB Constraints] -->|"Always enforced\nno matter the source"| DB
+
+    style APP fill:#2A1A1A,color:#F85149,stroke:#F85149
+    style CONSTRAINTS fill:#1A2A1A,color:#3FB950,stroke:#3FB950
+    style DB fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+```
 
 PostgreSQL supports five primary constraint types:
 
@@ -475,52 +485,6 @@ CREATE TABLE appointments (
 ```
 
 After creating the tables, verify the constraints by attempting invalid inserts (duplicate email, past appointment date, room number of zero) and confirming PostgreSQL rejects them.
-
----
-
-## Using AI to Assist Schema Design
-
-AI tools can suggest normalized schemas from natural language descriptions — but they make mistakes that only someone who understands normalization rules can catch. Treating AI as a "first draft" generator, not a final authority, is the productive approach.
-
-### How It Works in Practice
-
-A typical AI-assisted workflow looks like this:
-
-1. **Describe your domain** to an AI assistant: *"I need a database for a bookshop that tracks authors, books, customers, and sales."*
-2. **AI generates a schema draft** — often with embedded redundancies or missed dependencies
-3. **You identify the issues** — a partial key dependency, a transitive dependency, a missing junction table
-4. **You correct and normalize** — the AI accelerates the first step; your knowledge ensures correctness
-
-### Example: Spotting the AI's Mistake
-
-Suppose you ask an AI to normalize a flat sales table and it returns:
-
-```sql
-CREATE TABLE sales (
-    sale_id        SERIAL PRIMARY KEY,
-    customer_name  VARCHAR(100),
-    customer_email VARCHAR(200),
-    book_title     VARCHAR(200),
-    author_name    VARCHAR(100),   -- ⚠ depends on book, not on sale
-    genre_name     VARCHAR(80),    -- ⚠ depends on book, not on sale
-    sale_date      DATE,
-    quantity       INTEGER,
-    unit_price     NUMERIC(8,2)
-);
-```
-
-This looks cleaner than the raw flat file — but `author_name` and `genre_name` are **transitive dependencies** on `book_title`, not on `sale_id`. The AI correctly collapsed some columns but missed the 3NF violation. A data professional who knows normalization catches this immediately; someone relying on AI output without verification would not.
-
-### What AI Does Well vs. What You Must Verify
-
-| AI strength | What you must verify |
-|-------------|----------------------|
-| Generating a plausible first schema quickly | All functional dependencies are correctly separated |
-| Naming tables and columns consistently | No partial key dependencies in composite PKs |
-| Suggesting data types and constraints | Junction tables are present for M:N relationships |
-| Writing CREATE TABLE boilerplate | No transitive dependencies remain |
-
-> 🧠 **Key concept:** AI is trained on patterns — it has seen thousands of schemas. But it cannot *reason* about your specific data's functional dependencies the way you can after this module. Normalization is a thinking skill, not a pattern-matching task.
 
 ---
 
