@@ -488,6 +488,60 @@ After creating the tables, verify the constraints by attempting invalid inserts 
 
 ---
 
+---
+
+## AI Integration: Schema Design for AI-Powered Applications
+
+![AI Integration](https://img.shields.io/badge/AI_Integration-Enabled-E3B341?style=for-the-badge&logo=anthropic&logoColor=white)
+
+The normalization principles and constraint patterns you learned in this module are the foundation that makes AI-powered applications reliable. When a machine learning model or an LLM-based pipeline reads from your database, a poorly designed schema causes the same problems it causes for human analysts — duplicated data, ambiguous relationships, and integrity violations — except that models cannot reason their way around them the way a human can.
+
+### How Schema Design Affects AI Pipelines
+
+Consider a product recommendation model that trains on purchase history. If your `orders` table is denormalized (customer name repeated on every row), the model ingests inconsistent representations of the same customer and learns noise instead of signal. A normalized schema with a clean `customers` table and a proper `order_items` junction table gives the model one authoritative record per entity.
+
+```sql
+-- ❌ Denormalized: model sees "Aisha Patel" and "A. Patel" as different customers
+SELECT customer_name, product_id, quantity
+FROM orders_flat;
+
+-- ✅ Normalized: one customer_id = one customer, always
+SELECT c.customer_id, c.email, oi.product_id, oi.quantity
+FROM customers c
+JOIN orders o       ON c.customer_id = o.customer_id
+JOIN order_items oi ON o.order_id    = oi.order_id;
+```
+
+### Designing Tables for LLM Output Storage
+
+When your pipeline calls an LLM API (GPT, Claude, Gemini) and stores the results, the schema you design determines whether those outputs are queryable, auditable, and cost-trackable. A well-normalized schema for LLM responses separates the prompt, the response, and the metadata:
+
+```sql
+-- Store LLM calls in a normalized, auditable structure
+CREATE TABLE llm_prompts (
+    prompt_id     SERIAL       PRIMARY KEY,
+    template_name VARCHAR(100) NOT NULL,
+    prompt_text   TEXT         NOT NULL,
+    created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE llm_responses (
+    response_id   SERIAL       PRIMARY KEY,
+    prompt_id     INTEGER      NOT NULL REFERENCES llm_prompts(prompt_id),
+    model_name    VARCHAR(50)  NOT NULL,                 -- e.g. 'gpt-4o', 'claude-3-5-sonnet'
+    response_text TEXT         NOT NULL,
+    tokens_used   INTEGER      CHECK (tokens_used > 0),  -- for cost tracking
+    latency_ms    INTEGER      CHECK (latency_ms >= 0),
+    created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+```
+
+This design lets you query: which prompt templates produce the shortest responses? Which model has the lowest average latency? How many tokens did a given campaign consume? These are questions your business will ask — and the schema you design today determines whether they are answerable tomorrow.
+
+> 🧠 **Key insight:** The data engineer who designs the schema is often not the same person who trains the model or builds the LLM pipeline. A clean, well-constrained schema is a contract — it protects downstream consumers (analysts, data scientists, AI systems) from upstream chaos.
+
+---
+
 ## Wrap-Up Reflection
 
 1. **New scenario:** A streaming platform tracks users, playlists, and songs. A user can have many playlists; a playlist can contain many songs; a song can appear in many playlists. How would you model the relationship between playlists and songs? What table(s) would you create, and what constraints would you apply?
