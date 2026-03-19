@@ -1,6 +1,6 @@
-# Lab: Designing and Normalising Relational Databases
+# Lab: Designing and Normalizing Relational Databases
 
-**Module:** 2 — Database Design and Normalisation
+**Module:** 2 — Database Design and Normalization
 **Estimated Time:** 60 minutes
 **Tools Required:** PostgreSQL (local installation or cloud instance such as Supabase / ElephantSQL)
 
@@ -8,7 +8,7 @@
 
 ## Overview
 
-In this lab, you will design a relational database for a bookshop from scratch. Starting from a flat, unnormalised spreadsheet of sales data, you will apply normalisation principles to produce a clean 3NF schema, implement it in PostgreSQL with appropriate integrity constraints, and document the final structure using a Mermaid ER diagram. This mirrors the end-to-end process a data engineer follows when onboarding a new data source into a production system.
+In this lab, you will design a relational database for a bookshop from scratch. Starting from a flat, unnormalized spreadsheet of sales data, you will apply normalization principles to produce a clean 3NF schema, implement it in PostgreSQL with appropriate integrity constraints, and document the final structure using a Mermaid ER diagram. This mirrors the end-to-end process a data engineer follows when onboarding a new data source into a production system.
 
 ---
 
@@ -16,7 +16,7 @@ In this lab, you will design a relational database for a bookshop from scratch. 
 
 By completing this lab, you'll be able to:
 
-- Identify normalisation violations in an unnormalised dataset and decompose them into 3NF tables.
+- Identify normalization violations in an unnormalized dataset and decompose them into 3NF tables.
 - Create tables in PostgreSQL with primary keys, foreign keys, and integrity constraints.
 - Document a relational schema as an entity-relationship diagram.
 
@@ -41,7 +41,7 @@ SELECT current_database();
 
 ---
 
-## Part 1: Analysing the Unnormalised Data
+## Part 1: Analyzing the Unnormalized Data
 
 The bookshop currently records every sale in a single spreadsheet. A sample extract has been loaded below so you can inspect its structure.
 
@@ -81,7 +81,7 @@ INSERT INTO sales_raw VALUES
 
 ---
 
-## Part 2: Designing the Normalised Schema
+## Part 2: Designing the Normalized Schema
 
 Based on your analysis, design a 3NF schema for the bookshop database. Use the guidance below.
 
@@ -160,7 +160,7 @@ CREATE TABLE sales (
 
 ### Step 2.3 — Migrate data from the raw table
 
-Populate your normalised tables from `sales_raw`. Work in order of dependencies (parents before children):
+Populate your normalized tables from `sales_raw`. Work in order of dependencies (parents before children):
 
 ```sql
 -- Populate genres
@@ -215,7 +215,7 @@ JOIN staff     st ON st.staff_name = sr.staff_name;
 **Questions to answer in `outputs/my_answers.md`:**
 
 4. After migrating, run `SELECT COUNT(*) FROM sales;`. Does the count match the number of rows in `sales_raw`? If not, why might there be a discrepancy?
-5. Write a query that retrieves the full sale details (customer name, book title, author, genre, quantity, price, staff name) from your normalised schema using joins. Paste the query and the first five rows of output.
+5. Write a query that retrieves the full sale details (customer name, book title, author, genre, quantity, price, staff name) from your normalized schema using joins. Paste the query and the first five rows of output.
 
 ---
 
