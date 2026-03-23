@@ -537,6 +537,20 @@ This looks cleaner than the raw flat file — but `author_name` and `genre_name`
 > 🧠 **Key concept:** AI is trained on patterns — it has seen thousands of schemas. But it cannot *reason* about your specific data's functional dependencies the way you can after this module. Normalization is a thinking skill, not a pattern-matching task.
 
 ---
+### 🧪 Lab Preview: Designing and Normalizing Relational Databases
+
+In the companion lab for this module, you will:
+
+1. **Analyze** a flat, unnormalized bookshop sales spreadsheet and identify every redundancy and anomaly
+2. **Decompose** the raw data into a clean 3NF schema with 7 tables — customers, books, authors, genres, staff, book_authors, and sales
+3. **Implement** the schema in PostgreSQL with primary keys, foreign keys, CHECK, NOT NULL, and UNIQUE constraints
+4. **Migrate** data from the raw table into your normalized schema using INSERT...SELECT joins
+5. **Document** the final schema as a Mermaid ER diagram
+6. **Test** every constraint type by running statements designed to fail — and recording the error messages
+
+The lab is in [`Lab-Designing-and-Normalizing-Relational-Databases/README.md`](./Lab-Designing-and-Normalizing-Relational-Databases/README.md).
+
+---
 
 ## Wrap-Up Reflection
 
