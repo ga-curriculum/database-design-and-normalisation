@@ -1,5 +1,11 @@
 # Module 2: Database Design and Normalization
 
+![Module](https://img.shields.io/badge/Module_2-Database_Design_%26_Normalization-58A6FF?style=for-the-badge)
+![Duration](https://img.shields.io/badge/Duration-120_min-3FB950?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-PostgreSQL-F78166?style=for-the-badge&logo=postgresql&logoColor=white)
+![Level](https://img.shields.io/badge/Level-Beginner-BC8CFF?style=for-the-badge)
+![AI Integration](https://img.shields.io/badge/AI_Integration-Enabled-E3B341?style=for-the-badge&logo=anthropic&logoColor=white)
+
 **Session Time:** 120 minutes
 
 ---
@@ -17,7 +23,7 @@
 1. [Learning Objectives](#learning-objectives)
 2. [What You Will Learn](#what-you-will-learn)
 3. [Normalization: Designing Databases to Reduce Redundancy](#normalization-designing-databases-to-reduce-redundancy)
-4. [Entity-Relationship Diagrams: Modelling Data Relationships](#entity-relationship-diagrams-modelling-data-relationships)
+4. [Entity-Relationship Diagrams: Modeling Data Relationships](#entity-relationship-diagrams-modeling-data-relationships)
 5. [Integrity Constraints: Enforcing Accurate and Consistent Data](#integrity-constraints-enforcing-accurate-and-consistent-data)
 6. [Wrap-Up Reflection](#wrap-up-reflection)
 7. [Resources](#resources)
@@ -158,17 +164,25 @@ CREATE TABLE products (
 ### The Normalization Journey at a Glance
 
 ```mermaid
-flowchart TD
-    UNF["Unnormalized\n(flat table with repeating groups)"]
-    NF1["1NF\nAtomic values, unique rows"]
-    NF2["2NF\nNo partial dependencies\non composite key"]
-    NF3["3NF\nNo transitive dependencies\nbetween non-key columns"]
+flowchart LR
+    UNF["UNF\nUnnormalized\nFlat table with\nrepeating groups"]
+    NF1["1NF\nFirst Normal Form\nAtomic values\nUnique rows"]
+    NF2["2NF\nSecond Normal Form\nNo partial\ndependencies"]
+    NF3["3NF\nThird Normal Form\nNo transitive\ndependencies"]
 
-    UNF -->|"Eliminate repeating\ngroups and lists"| NF1
+    UNF -->|"Eliminate repeating\ngroups + lists"| NF1
     NF1 -->|"Decompose partial\ndependencies"| NF2
     NF2 -->|"Decompose transitive\ndependencies"| NF3
+
+    style UNF fill:#2A1010,color:#F85149,stroke:#F85149
+    style NF1 fill:#2A1C0D,color:#F78166,stroke:#F78166
+    style NF2 fill:#2A2A0D,color:#E3B341,stroke:#E3B341
+    style NF3 fill:#0A1E12,color:#3FB950,stroke:#3FB950
 ```
 
+
+
+![Normalization Journey](assets/normalization_journey.png)
 ### Comparison: Normal Forms Side by Side
 
 | Normal Form | Eliminates | Key Question to Ask |
@@ -177,7 +191,7 @@ flowchart TD
 | 2NF | Partial dependencies | Does every column depend on the **whole** key? |
 | 3NF | Transitive dependencies | Does every column depend **directly** on the key? |
 
-### Follow-Along: Normalise a Raw Dataset
+### Follow-Along: Normalize a Raw Dataset
 
 Consider a healthcare clinic's unnormalized appointment log:
 
@@ -205,7 +219,7 @@ Identify the dependencies and decompose this into 3NF. Your normalized schema sh
 
 ---
 
-## Entity-Relationship Diagrams: Modelling Data Relationships
+## Entity-Relationship Diagrams: Modeling Data Relationships
 
 ### What Is an ER Diagram?
 
@@ -224,7 +238,7 @@ ER diagrams are drawn before writing any SQL. They allow you to catch design mis
 |--------------|---------|---------|
 | One-to-One (1:1) | Each row in A relates to exactly one row in B | A user has one profile |
 | One-to-Many (1:N) | One row in A relates to many rows in B | One customer places many orders |
-| Many-to-Many (M:N) | Many rows in A relate to many rows in B | Students enrol in many courses; courses have many students |
+| Many-to-Many (M:N) | Many rows in A relate to many rows in B | Students enroll in many courses; courses have many students |
 
 > 🧠 **Key concept:** Many-to-many relationships cannot be implemented directly in a relational database. They require a **junction table** (also called a bridge or associative table) that holds foreign keys from both sides of the relationship.
 
